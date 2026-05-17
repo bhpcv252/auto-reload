@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    body {
+      width: 300px;
+      padding: 20px;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    h2 {
+      margin: 0 0 15px 0;
+      font-size: 18px;
+      color: #333;
+    }
+    .input-group {
+      margin-bottom: 15px;
+    }
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-size: 13px;
+      color: #666;
+    }
+    input[type="number"] {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      font-size: 14px;
+      box-sizing: border-box;
+    }
+    .button-group {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+    }
+    button {
+      flex: 1;
+      padding: 10px;
+      border: none;
+      border-radius: 4px;
+      font-size: 14px;
+      cursor: pointer;
+      font-weight: 500;
+    }
+    #startBtn {
+      background-color: #4CAF50;
+      color: white;
+    }
+    #startBtn:hover {
+      background-color: #45a049;
+    }
+    #stopBtn {
+      background-color: #f44336;
+      color: white;
+    }
+    #stopBtn:hover {
+      background-color: #da190b;
+    }
+    #stopBtn:disabled, #startBtn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .status {
+      margin-top: 15px;
+      padding: 10px;
+      border-radius: 4px;
+      font-size: 13px;
+      text-align: center;
+    }
+    .status.active {
+      background-color: #e8f5e9;
+      color: #2e7d32;
+    }
+    .status.inactive {
+      background-color: #ffebee;
+      color: #c62828;
+    }
+    .info {
+      margin-top: 10px;
+      font-size: 12px;
+      color: #999;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <h2>Random Tab Reloader</h2>
+  
+  <div class="input-group">
+    <label for="minSeconds">Minimum seconds (m):</label>
+    <input type="number" id="minSeconds" min="1" value="5">
+  </div>
+  
+  <div class="input-group">
+    <label for="maxSeconds">Maximum seconds (n):</label>
+    <input type="number" id="maxSeconds" min="1" value="10">
+  </div>
+  
+  <div class="button-group">
+    <button id="startBtn">Start</button>
+    <button id="stopBtn" disabled>Stop</button>
+  </div>
+  
+  <div id="status" class="status inactive">Inactive</div>
+  <div class="info" id="nextReload"></div>
+  
+  <script src="popup.js"></script>
+</body>
+</html>
